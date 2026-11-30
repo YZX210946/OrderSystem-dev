@@ -406,6 +406,42 @@ function statusClass(status) {
 // ---------------- 事件绑定 ----------------
 $('loginBtn').addEventListener('click', login);
 
+// 注册顾客账号
+$('showRegister').addEventListener('click', (e) => {
+  e.preventDefault();
+  $('login').classList.add('hidden');
+  $('register').classList.remove('hidden');
+});
+$('backToLogin').addEventListener('click', (e) => {
+  e.preventDefault();
+  $('register').classList.add('hidden');
+  $('login').classList.remove('hidden');
+});
+
+$('registerBtn').addEventListener('click', async () => {
+  const userid = $('regUserid').value.trim();
+  const password = $('regPassword').value;
+  const password2 = $('regPassword2').value;
+  if (password !== password2) {
+    toast('两次输入的密码不一致');
+    return;
+  }
+  try {
+    const data = await api('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ userid, password, phone: $('regPhone').value.trim() })
+    });
+    state.token = data.token;
+    state.user = data.user;
+    localStorage.setItem('token', data.token);
+    $('register').classList.add('hidden');
+    toast(`注册成功，欢迎你，${data.user.name}`);
+    await enterApp();
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
 // 身份快捷登录：点击角色卡片直接用对应演示账号登录
 document.querySelectorAll('.role-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -439,6 +475,10 @@ $('addDishBtn').addEventListener('click', async () => {
 const demoRole = new URLSearchParams(location.search).get('demo');
 if (demoRole) {
   demoLogin(demoRole);
+} else if (location.hash === '#register') {
+  // 支持 /#register 直接打开注册页，便于演示与截图
+  $('login').classList.add('hidden');
+  $('register').classList.remove('hidden');
 } else {
   restore();
 }

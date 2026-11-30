@@ -47,7 +47,33 @@
       <input id="password" type="password" value="123456" autocomplete="current-password" />
     </div>
     <button class="primary" id="loginBtn">登录</button>
-    <p class="hint" style="margin-top:12px">演示密码均为 123456</p>
+    <p class="hint" style="margin-top:12px">
+      演示密码均为 123456　·　<a href="#" id="showRegister" class="link">注册新顾客账号</a>
+    </p>
+  </section>
+
+  <!-- 顾客注册 -->
+  <section id="register" class="login-wrap hidden">
+    <h1>注册顾客账号</h1>
+    <p class="hint">注册成功后自动登录，可用于体验点餐流程</p>
+    <div class="field">
+      <label for="regUserid">账号</label>
+      <input id="regUserid" placeholder="3~20 位字母、数字或下划线" autocomplete="username" />
+    </div>
+    <div class="field">
+      <label for="regPassword">密码</label>
+      <input id="regPassword" type="password" placeholder="至少 6 位" autocomplete="new-password" />
+    </div>
+    <div class="field">
+      <label for="regPassword2">确认密码</label>
+      <input id="regPassword2" type="password" placeholder="再次输入密码" autocomplete="new-password" />
+    </div>
+    <div class="field">
+      <label for="regPhone">手机号（选填）</label>
+      <input id="regPhone" placeholder="用于联系，可不填" />
+    </div>
+    <button class="primary" id="registerBtn">注册并登录</button>
+    <p class="hint" style="margin-top:12px"><a href="#" id="backToLogin" class="link">返回登录</a></p>
   </section>
 
   <main id="app" class="hidden">

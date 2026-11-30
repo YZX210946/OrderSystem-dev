@@ -42,6 +42,13 @@ app.post('/api/auth/login', (req, res) => {
   return res.json(result);
 });
 
+app.post('/api/auth/register', (req, res) => {
+  const { userid, password, phone } = req.body || {};
+  const result = authService.register({ userid, password, phone });
+  if (result.error) return res.status(400).json({ error: result.error });
+  return res.status(201).json(result);
+});
+
 app.post('/api/auth/logout', requireAuth, (req, res) => {
   authService.logout(req.headers['x-token']);
   res.json({ ok: true });

@@ -153,7 +153,7 @@ test('非法状态流转被拒绝', async () => {
   assert.match(bad.data.error, /不能变更/);
 });
 
-test('食客无权维护菜品', async () => {
+test('顾客无权维护菜品', async () => {
   const customer = (await call('/api/auth/login', {
     method: 'POST', body: { userid: 'customer', password: '123456' }
   })).data;
@@ -174,4 +174,33 @@ test('老板可以新增菜品', async () => {
   });
   assert.strictEqual(res.status, 201);
   assert.strictEqual(res.data.dish.name, '干锅花菜');
+});
+
+test('顾客可以自助注册并直接登录', async () => {
+  const reg = await call('/api/auth/register', {
+    method: 'POST',
+    body: { userid: 'newcustomer', password: 'abc123456', phone: '13900000002' }
+  });
+  assert.strictEqual(reg.status, 201);
+  assert.strictEqual(reg.data.user.role, 'customer');
+  assert.strictEqual(reg.data.user.name, '顾客');
+  assert.ok(reg.data.token);
+
+  // 注册后拿到的 token 可直接访问受保护接口
+  const me = await call('/api/auth/me', { token: reg.data.token });
+  assert.strictEqual(me.status, 200);
+  assert.strictEqual(me.data.user.userid, 'newcustomer');
+});
+
+test('重复注册与弱密码被拒绝', async () => {
+  const dup = await call('/api/auth/register', {
+    method: 'POST', body: { userid: 'newcustomer', password: 'abc123456' }
+  });
+  assert.strictEqual(dup.status, 400);
+  assert.match(dup.data.error, /已被注册/);
+
+  const weak = await call('/api/auth/register', {
+    method: 'POST', body: { userid: 'ab', password: '123' }
+  });
+  assert.strictEqual(weak.status, 400);
 });

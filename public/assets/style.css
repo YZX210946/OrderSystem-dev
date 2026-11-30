@@ -184,3 +184,6 @@ th { color: var(--muted); font-weight: 500; font-size: 13px; }
   height: 1px;
   background: var(--border);
 }
+
+a.link { color: var(--brand); text-decoration: none; }
+a.link:hover { text-decoration: underline; }

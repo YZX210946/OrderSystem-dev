@@ -70,6 +70,26 @@ async function restore() {
   }
 }
 
+/**
+ * 演示模式：访问 /?demo=customer|waiter|boss 自动以演示账号登录。
+ * 仅供课程演示与截图使用，正式环境应移除。
+ */
+async function demoLogin(role) {
+  try {
+    const data = await api('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ userid: role, password: '123456' })
+    });
+    state.token = data.token;
+    state.user = data.user;
+    localStorage.setItem('token', data.token);
+    history.replaceState({}, '', '/');
+    await enterApp();
+  } catch (err) {
+    toast(err.message);
+  }
+}
+
 // ---------------- 进入主界面 ----------------
 async function enterApp() {
   $('login').classList.add('hidden');
@@ -407,4 +427,9 @@ $('addDishBtn').addEventListener('click', async () => {
   } catch (err) { toast(err.message); }
 });
 
-restore();
+const demoRole = new URLSearchParams(location.search).get('demo');
+if (demoRole) {
+  demoLogin(demoRole);
+} else {
+  restore();
+}

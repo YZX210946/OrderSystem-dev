@@ -61,6 +61,13 @@ npm start            # 启动服务，默认 http://localhost:3000
 | `waiter` | 服务员 |
 | `boss` | 餐厅老板 |
 
+演示与截图辅助（仅课程演示用）：
+
+```bash
+npm run demo                      # 生成几条不同状态的演示订单
+# 浏览器访问 http://localhost:3000/?demo=customer 可直接以该角色登录
+```
+
 ## 五、核心接口
 
 | 方法 | 路径 | 说明 |

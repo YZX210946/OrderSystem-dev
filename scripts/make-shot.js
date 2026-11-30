@@ -51,16 +51,20 @@ function run(cmd) {
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-shot(
-  '05-git-提交历史.png',
-  '订单系统 · Git 提交历史',
-  'git log --graph --oneline --decorate --all',
-  run('git log --graph --oneline --decorate --all')
-);
+module.exports = { shot, run, OUT_DIR };
 
-shot(
-  '06-接口测试结果.png',
-  '订单系统 · 接口集成测试',
-  'node --test test/api.test.js',
-  run('node --test test/api.test.js')
-);
+if (require.main === module) {
+  shot(
+    '05-git-提交历史.png',
+    '订单系统 · Git 提交历史',
+    'git log --graph --oneline --decorate --all',
+    run('git log --graph --oneline --decorate --all')
+  );
+
+  shot(
+    '06-接口测试结果.png',
+    '订单系统 · 接口集成测试',
+    'node --test test/api.test.js',
+    run('node --test test/api.test.js')
+  );
+}

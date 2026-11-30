@@ -2,7 +2,7 @@
  * 菜单与菜品业务
  * 对应 UML 用例：编辑菜单（餐厅老板）
  *
- * @author 叶芷欣 (yzx) 学号：________
+ * @author 叶芷欣 (yzx) 学号：2024214387
  */
 const { all, get, run } = require('../db');
 

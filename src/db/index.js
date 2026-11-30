@@ -2,7 +2,7 @@
  * 数据库连接
  * 使用 Node.js 24 内置的 node:sqlite，无需编译原生模块。
  *
- * @author 叶芷欣 (yzx) 学号：________
+ * @author 叶芷欣 (yzx) 学号：2024214387
  */
 const path = require('node:path');
 const fs = require('node:fs');

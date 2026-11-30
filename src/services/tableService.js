@@ -2,7 +2,7 @@
  * 餐桌业务
  * 对应 UML 用例：查询餐桌状态
  *
- * @author 叶芷欣 (yzx) 学号：________
+ * @author 叶芷欣 (yzx) 学号：2024214387
  */
 const { all, get, run } = require('../db');
 const { TABLE_STATUS } = require('../domain/constants');

@@ -2,7 +2,7 @@
  * 初始化演示数据：三类账号、菜单、菜品、餐桌
  * 用法：npm run seed
  *
- * @author 叶芷欣 (yzx) 学号：________
+ * @author 叶芷欣 (yzx) 学号：2024214387
  */
 const { db, run, all, transaction } = require('./index');
 const { ROLE, TABLE_STATUS } = require('../domain/constants');

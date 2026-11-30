@@ -1,0 +1,16 @@
+# Render 部署配置
+# 免费实例即可运行；数据库文件在实例重启后会重置，演示够用。
+services:
+  - type: web
+    name: order-system
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production

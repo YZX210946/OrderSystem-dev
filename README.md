@@ -83,3 +83,16 @@ npm run demo                      # 生成几条不同状态的演示订单
 ## 六、开发记录
 
 开发过程中的问题与解决过程记录在 `docs/开发记录.md`。
+
+## 七、部署
+
+仓库包含 `render.yaml`，可直接在 [Render](https://render.com) 上一键部署：
+
+1. 注册 Render 并绑定 GitHub 账号
+2. **New → Blueprint**，选择仓库 `OrderSystem-dev`
+3. Render 读取 `render.yaml` 自动创建 Web Service（Node 24，免费实例）
+4. 部署完成后得到形如 `https://order-system-xxxx.onrender.com` 的公网地址
+5. 首次访问时数据库为空，服务会自动写入演示数据（3 个账号、8 个菜品、8 张餐桌）
+
+> 免费实例闲置一段时间会休眠，首次访问需要等待十几秒唤醒，属正常现象。
+> SQLite 数据文件位于容器内，实例重启后会重置为初始演示数据。

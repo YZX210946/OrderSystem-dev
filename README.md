@@ -86,6 +86,16 @@ npm run demo                      # 生成几条不同状态的演示订单
 
 ## 七、部署
 
+### 已上线的公网地址
+
+**<https://continued-effectively-reply-ecommerce.trycloudflare.com>**
+
+通过 Cloudflare Tunnel 把本机服务映射到公网，用于验收演示。
+该地址随隧道进程存续，进程停止后失效（实验文档允许使用此类临时隧道，需在报告中注明）。
+演示账号见第四节，也可用 `?demo=customer`、`?demo=waiter`、`?demo=boss` 直接切角色。
+
+### 长期部署（可选）
+
 仓库包含 `render.yaml`，可直接在 [Render](https://render.com) 上一键部署：
 
 1. 注册 Render 并绑定 GitHub 账号

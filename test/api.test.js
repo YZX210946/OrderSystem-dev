@@ -204,3 +204,46 @@ test('重复注册与弱密码被拒绝', async () => {
   });
   assert.strictEqual(weak.status, 400);
 });
+
+test('老板可以查看账号列表并分配角色', async () => {
+  const boss = (await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'boss', password: '123456' }
+  })).data;
+
+  const list = await call('/api/users', { token: boss.token });
+  assert.strictEqual(list.status, 200);
+  assert.ok(list.data.users.length >= 3);
+  assert.ok(list.data.users.every((u) => u.password === undefined), '不应返回密码');
+
+  const target = list.data.users.find((u) => u.userid === 'newcustomer');
+  const changed = await call(`/api/users/${target.id}`, {
+    method: 'PATCH', token: boss.token, body: { role: 'waiter' }
+  });
+  assert.strictEqual(changed.status, 200);
+  assert.strictEqual(changed.data.user.role, 'waiter');
+});
+
+test('停用账号后该账号无法登录', async () => {
+  const boss = (await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'boss', password: '123456' }
+  })).data;
+  const list = await call('/api/users', { token: boss.token });
+  const target = list.data.users.find((u) => u.userid === 'newcustomer');
+
+  await call(`/api/users/${target.id}`, {
+    method: 'PATCH', token: boss.token, body: { active: false }
+  });
+  const login = await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'newcustomer', password: 'abc123456' }
+  });
+  assert.strictEqual(login.status, 400);
+  assert.match(login.data.error, /停用/);
+});
+
+test('顾客无权访问权限管理接口', async () => {
+  const customer = (await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'customer', password: '123456' }
+  })).data;
+  const res = await call('/api/users', { token: customer.token });
+  assert.strictEqual(res.status, 403);
+});

@@ -8,6 +8,7 @@ const authService = require('./services/authService');
 const menuService = require('./services/menuService');
 const orderService = require('./services/orderService');
 const tableService = require('./services/tableService');
+const userService = require('./services/userService');
 const { ORDER_STATUS } = require('./domain/constants');
 
 const app = express();
@@ -130,6 +131,17 @@ app.patch('/api/orders/:id/status', requireAuth, requireRole('waiter', 'boss'), 
 // 呼叫结账：食客触发「就餐中 -> 待结账」
 app.post('/api/orders/:id/checkout', requireAuth, (req, res) => {
   const result = orderService.transitStatus(Number(req.params.id), ORDER_STATUS.PAYING, req.user);
+  if (result.error) return res.status(400).json({ error: result.error });
+  return res.json(result);
+});
+
+// ---------------- 用户与权限（老板） ----------------
+app.get('/api/users', requireAuth, requireRole('boss'), (req, res) => {
+  res.json({ users: userService.listUsers() });
+});
+
+app.patch('/api/users/:id', requireAuth, requireRole('boss'), (req, res) => {
+  const result = userService.updateUser(Number(req.params.id), req.body || {}, req.user);
   if (result.error) return res.status(400).json({ error: result.error });
   return res.json(result);
 });

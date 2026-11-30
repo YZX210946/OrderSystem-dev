@@ -8,6 +8,7 @@ const state = {
   menus: [],
   tables: [],
   orders: [],
+  users: [],
   cart: new Map() // dishId -> { dish, amount }
 };
 
@@ -320,9 +321,73 @@ function renderTableBoard() {
 
 // ---------------- 餐厅老板 ----------------
 async function loadBossData() {
-  const { orders } = await api('/api/orders');
+  const [{ orders }, { users }] = await Promise.all([
+    api('/api/orders'), api('/api/users')
+  ]);
   state.orders = orders;
+  state.users = users;
+  renderUserTable();
   renderBossOrders();
+}
+
+/** 用户与权限管理（对应用例：分配权限） */
+function renderUserTable() {
+  const box = $('userTable');
+  if (!state.users || !state.users.length) {
+    box.className = 'empty';
+    box.textContent = '暂无账号';
+    return;
+  }
+  box.className = '';
+  box.innerHTML = `<table>
+    <thead><tr><th>账号</th><th>当前角色</th><th>分配角色</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody>
+    ${state.users.map((u) => {
+      const isBoss = u.role === 'boss';
+      return `<tr>
+        <td>${u.userid}</td>
+        <td>${roleName(u.role)}</td>
+        <td>
+          <select data-role-of="${u.id}" ${isBoss ? 'disabled' : ''}>
+            <option value="customer" ${u.role === 'customer' ? 'selected' : ''}>顾客</option>
+            <option value="waiter" ${u.role === 'waiter' ? 'selected' : ''}>服务员</option>
+            ${isBoss ? '<option value="boss" selected>餐厅老板</option>' : ''}
+          </select>
+        </td>
+        <td><span class="status ${u.active ? 'done' : 'canceled'}">${u.active ? '启用' : '停用'}</span></td>
+        <td>
+          <button class="ghost tiny" data-toggle="${u.id}" data-active="${u.active}" ${isBoss ? 'disabled' : ''}>
+            ${u.active ? '停用' : '启用'}
+          </button>
+        </td>
+      </tr>`;
+    }).join('')}
+    </tbody></table>`;
+
+  box.querySelectorAll('[data-role-of]').forEach((sel) => {
+    sel.addEventListener('change', async () => {
+      try {
+        await api(`/api/users/${sel.dataset.roleOf}`, {
+          method: 'PATCH', body: JSON.stringify({ role: sel.value })
+        });
+        toast('角色已更新');
+        await loadBossData();
+      } catch (err) { toast(err.message); }
+    });
+  });
+
+  box.querySelectorAll('[data-toggle]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const nextActive = btn.dataset.active === '1' ? false : true;
+      try {
+        await api(`/api/users/${btn.dataset.toggle}`, {
+          method: 'PATCH', body: JSON.stringify({ active: nextActive })
+        });
+        toast(nextActive ? '账号已启用' : '账号已停用');
+        await loadBossData();
+      } catch (err) { toast(err.message); }
+    });
+  });
 }
 
 function renderBossDishes() {
@@ -442,12 +507,15 @@ $('registerBtn').addEventListener('click', async () => {
   }
 });
 
-// 身份快捷登录：点击角色卡片直接用对应演示账号登录
+// 身份快捷选择：只填充账号密码，不自动登录
 document.querySelectorAll('.role-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     $('userid').value = btn.dataset.role;
     $('password').value = '123456';
-    login();
+    document.querySelectorAll('.role-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    $('password').focus();
+    toast(`已填入「${roleName(btn.dataset.role)}」账号，点击登录进入`);
   });
 });
 $('logout').addEventListener('click', logout);

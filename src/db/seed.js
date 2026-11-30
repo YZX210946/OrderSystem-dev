@@ -26,9 +26,9 @@ function seed() {
 
   transaction(() => {
     const accounts = [
-      ['customer', '123456', '叶芷欣', ROLE.CUSTOMER, '13800000001', '金卡'],
-      ['waiter', '123456', '王小二', ROLE.WAITER, null, null],
-      ['boss', '123456', '李大厨', ROLE.BOSS, null, null]
+      ['customer', '123456', '顾客', ROLE.CUSTOMER, '13800000001', '金卡'],
+      ['waiter', '123456', '服务员', ROLE.WAITER, null, null],
+      ['boss', '123456', '餐厅老板', ROLE.BOSS, null, null]
     ];
     for (const [userid, password, name, role, phone, level] of accounts) {
       run(

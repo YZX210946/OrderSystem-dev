@@ -10,13 +10,13 @@
  */
 
 const ROLE = {
-  CUSTOMER: 'customer', // 食客
+  CUSTOMER: 'customer', // 顾客
   WAITER: 'waiter',     // 服务员
   BOSS: 'boss'          // 餐厅老板
 };
 
 const ROLE_NAME = {
-  customer: '食客',
+  customer: '顾客',
   waiter: '服务员',
   boss: '餐厅老板'
 };

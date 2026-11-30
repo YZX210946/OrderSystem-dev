@@ -95,7 +95,7 @@ async function enterApp() {
   $('login').classList.add('hidden');
   $('topbar').classList.remove('hidden');
   $('app').classList.remove('hidden');
-  $('who').textContent = `${state.user.name}（${roleName(state.user.role)}）`;
+  $('who').textContent = roleName(state.user.role);
 
   ['customerView', 'waiterView', 'bossView'].forEach((id) => $(id).classList.add('hidden'));
   if (state.user.role === 'customer') {
@@ -113,7 +113,7 @@ async function enterApp() {
 }
 
 function roleName(role) {
-  return { customer: '食客', waiter: '服务员', boss: '餐厅老板' }[role] || role;
+  return { customer: '顾客', waiter: '服务员', boss: '餐厅老板' }[role] || role;
 }
 
 // ---------------- 食客 ----------------

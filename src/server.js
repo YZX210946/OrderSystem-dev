@@ -1,6 +1,6 @@
 /**
  * 服务启动入口
- * @author 叶芷欣 (yzx) 学号：2024214387
+ * @author 学号 2024214387
  */
 const app = require('./app');
 const { DB_FILE, get } = require('./db');

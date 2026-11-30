@@ -1,6 +1,6 @@
 /**
  * 订单系统前端逻辑
- * @author 叶芷欣 (yzx) 学号：2024214387
+ * @author 学号 2024214387
  */
 const state = {
   token: localStorage.getItem('token') || '',

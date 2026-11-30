@@ -3,7 +3,7 @@
  * 对应 UML 用例：点餐、查询订单、呼叫结账
  * 状态机见 src/domain/constants.js，与状态图一致。
  *
- * @author 叶芷欣 (yzx) 学号：2024214387
+ * @author 学号 2024214387
  */
 const { all, get, run, transaction } = require('../db');
 const {

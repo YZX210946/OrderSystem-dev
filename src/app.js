@@ -1,6 +1,6 @@
 /**
  * 路由装配
- * @author 叶芷欣 (yzx) 学号：2024214387
+ * @author 学号 2024214387
  */
 const express = require('express');
 const path = require('node:path');

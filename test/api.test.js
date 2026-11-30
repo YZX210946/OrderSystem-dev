@@ -2,7 +2,7 @@
  * 接口集成测试：覆盖「点餐 -> 接单 -> 上菜 -> 呼叫结账 -> 收款」全流程
  * 运行：npm test
  *
- * @author 叶芷欣 (yzx) 学号：2024214387
+ * @author 学号 2024214387
  */
 const test = require('node:test');
 const assert = require('node:assert');

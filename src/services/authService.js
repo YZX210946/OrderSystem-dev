@@ -2,7 +2,7 @@
  * 登录与会话
  * 课程项目使用内存会话表，避免引入额外依赖；生产环境可替换为 JWT。
  *
- * @author 叶芷欣 (yzx) 学号：2024214387
+ * @author 学号 2024214387
  */
 const crypto = require('node:crypto');
 const { get } = require('../db');

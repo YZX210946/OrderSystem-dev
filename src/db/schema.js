@@ -5,7 +5,7 @@
  *   菜单类 Menu、菜品类 Dish、餐桌类 Table
  *   订单类 Order、订单明细类 OrderDetail
  *
- * @author 叶芷欣 (yzx) 学号：2024214387
+ * @author 学号 2024214387
  */
 const SCHEMA = `
 PRAGMA foreign_keys = ON;

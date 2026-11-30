@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>订单系统 · 餐厅点餐管理</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <!-- 学号：________  姓名：叶芷欣 -->
+  <header id="topbar" class="hidden">
+    <h1>订单系统</h1>
+    <div>
+      <span class="who" id="who"></span>
+      <button id="logout">退出</button>
+    </div>
+  </header>
+
+  <!-- 登录 -->
+  <section id="login" class="login-wrap">
+    <h1>餐厅点餐管理系统</h1>
+    <p class="hint">实验演示账号：customer / waiter / boss，密码均为 123456</p>
+    <div class="field">
+      <label for="userid">账号</label>
+      <input id="userid" value="customer" autocomplete="username" />
+    </div>
+    <div class="field">
+      <label for="password">密码</label>
+      <input id="password" type="password" value="123456" autocomplete="current-password" />
+    </div>
+    <button class="primary" id="loginBtn">登录</button>
+  </section>
+
+  <main id="app" class="hidden">
+    <!-- 食客 -->
+    <section id="customerView" class="hidden">
+      <div class="panel">
+        <h2>菜单</h2>
+        <div id="menuList" class="grid two"></div>
+      </div>
+      <div class="panel">
+        <h2>购物车</h2>
+        <div id="cart" class="empty">还没有选择菜品</div>
+        <div class="grid two" style="margin-top:12px">
+          <div>
+            <label for="tableSelect">选择餐桌</label>
+            <select id="tableSelect"></select>
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="primary" id="orderBtn" disabled>提交订单</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>我的订单</h2>
+        <div id="myOrders" class="empty">暂无订单</div>
+      </div>
+    </section>
+
+    <!-- 服务员 -->
+    <section id="waiterView" class="hidden">
+      <div class="panel">
+        <h2>订单看板</h2>
+        <div id="waiterOrders" class="empty">暂无进行中的订单</div>
+      </div>
+      <div class="panel">
+        <h2>餐桌状态</h2>
+        <div id="tableBoard" class="grid three"></div>
+      </div>
+    </section>
+
+    <!-- 餐厅老板 -->
+    <section id="bossView" class="hidden">
+      <div class="panel">
+        <h2>菜品管理</h2>
+        <div class="grid three" style="margin-bottom:14px">
+          <div>
+            <label for="newDishName">菜品名称</label>
+            <input id="newDishName" placeholder="如 干锅花菜" />
+          </div>
+          <div>
+            <label for="newDishPrice">价格（元）</label>
+            <input id="newDishPrice" type="number" min="0" step="0.01" />
+          </div>
+          <div>
+            <label for="newDishCategory">分类</label>
+            <input id="newDishCategory" placeholder="如 热菜" />
+          </div>
+        </div>
+        <button class="primary" id="addDishBtn">新增菜品</button>
+        <div id="bossDishes" style="margin-top:16px"></div>
+      </div>
+      <div class="panel">
+        <h2>全部订单</h2>
+        <div id="bossOrders" class="empty">暂无订单</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

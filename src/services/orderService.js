@@ -117,9 +117,10 @@ function getOrder(id) {
 
 /**
  * 查询订单
- * 食客只看自己的；服务员与老板可看全部，支持按状态与桌号过滤。
+ * 食客只看自己的；服务员与老板可看全部，
+ * 支持按状态、桌号过滤，也支持按订单号关键字搜索。
  */
-function listOrders({ user, status, tableId }) {
+function listOrders({ user, status, tableId, keyword }) {
   const where = [];
   const params = [];
   if (user.role === 'customer') {
@@ -133,6 +134,10 @@ function listOrders({ user, status, tableId }) {
   if (tableId) {
     where.push('o.table_id = ?');
     params.push(Number(tableId));
+  }
+  if (keyword) {
+    where.push('o.ordernum LIKE ?');
+    params.push(`%${String(keyword).trim()}%`);
   }
   const sql = `SELECT o.id FROM orders o
                ${where.length ? 'WHERE ' + where.join(' AND ') : ''}

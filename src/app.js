@@ -89,7 +89,8 @@ app.get('/api/orders', requireAuth, (req, res) => {
   const orders = orderService.listOrders({
     user: req.user,
     status: req.query.status,
-    tableId: req.query.tableId
+    tableId: req.query.tableId,
+    keyword: req.query.keyword
   });
   res.json({ orders, statuses: Object.values(ORDER_STATUS) });
 });

@@ -80,8 +80,9 @@ npm run demo                      # 生成几条不同状态的演示订单
 | PATCH | `/api/orders/:id/status` | 订单状态流转 |
 | POST | `/api/orders/:id/checkout` | 呼叫结账 / 结账 |
 | POST/PUT/DELETE | `/api/dishes` | 菜品维护（老板） |
-| GET | `/api/users` | 账号列表（老板） |
-| PATCH | `/api/users/:id` | 分配角色 / 停用启用账号（老板） |
+| GET | `/api/users` | 服务员账号列表（老板） |
+| POST | `/api/users` | 新增服务员账号（老板） |
+| PATCH | `/api/users/:id` | 停用 / 启用服务员账号（老板） |
 
 ## 六、开发记录
 

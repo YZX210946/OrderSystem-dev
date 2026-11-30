@@ -205,45 +205,84 @@ test('重复注册与弱密码被拒绝', async () => {
   assert.strictEqual(weak.status, 400);
 });
 
-test('老板可以查看账号列表并分配角色', async () => {
+test('老板只能看到并管理服务员账号', async () => {
   const boss = (await call('/api/auth/login', {
     method: 'POST', body: { userid: 'boss', password: '123456' }
   })).data;
 
   const list = await call('/api/users', { token: boss.token });
   assert.strictEqual(list.status, 200);
-  assert.ok(list.data.users.length >= 3);
+  assert.ok(list.data.users.every((u) => u.role === 'waiter'), '列表里应只有服务员');
   assert.ok(list.data.users.every((u) => u.password === undefined), '不应返回密码');
 
-  const target = list.data.users.find((u) => u.userid === 'newcustomer');
-  const changed = await call(`/api/users/${target.id}`, {
-    method: 'PATCH', token: boss.token, body: { role: 'waiter' }
-  });
-  assert.strictEqual(changed.status, 200);
-  assert.strictEqual(changed.data.user.role, 'waiter');
-});
-
-test('停用账号后该账号无法登录', async () => {
-  const boss = (await call('/api/auth/login', {
-    method: 'POST', body: { userid: 'boss', password: '123456' }
-  })).data;
-  const list = await call('/api/users', { token: boss.token });
-  const target = list.data.users.find((u) => u.userid === 'newcustomer');
-
-  await call(`/api/users/${target.id}`, {
-    method: 'PATCH', token: boss.token, body: { active: false }
-  });
-  const login = await call('/api/auth/login', {
-    method: 'POST', body: { userid: 'newcustomer', password: 'abc123456' }
-  });
-  assert.strictEqual(login.status, 400);
-  assert.match(login.data.error, /停用/);
-});
-
-test('顾客无权访问权限管理接口', async () => {
+  // 拿一个顾客账号的 id 去改，应被拒绝
   const customer = (await call('/api/auth/login', {
     method: 'POST', body: { userid: 'customer', password: '123456' }
   })).data;
-  const res = await call('/api/users', { token: customer.token });
-  assert.strictEqual(res.status, 403);
+  const bad = await call(`/api/users/${customer.user.id}`, {
+    method: 'PATCH', token: boss.token, body: { active: false }
+  });
+  assert.strictEqual(bad.status, 400);
+  assert.match(bad.data.error, /只能管理服务员/);
+});
+
+test('老板可以新增服务员账号，并可停用与恢复', async () => {
+  const boss = (await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'boss', password: '123456' }
+  })).data;
+
+  const created = await call('/api/users', {
+    method: 'POST', token: boss.token,
+    body: { userid: 'waiter2', password: 'abc123456' }
+  });
+  assert.strictEqual(created.status, 201);
+  assert.strictEqual(created.data.user.role, 'waiter');
+
+  // 新账号可登录
+  const login1 = await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'waiter2', password: 'abc123456' }
+  });
+  assert.strictEqual(login1.status, 200);
+
+  // 停用后无法登录
+  const off = await call(`/api/users/${created.data.user.id}`, {
+    method: 'PATCH', token: boss.token, body: { active: false }
+  });
+  assert.strictEqual(off.data.user.active, 0);
+  const login2 = await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'waiter2', password: 'abc123456' }
+  });
+  assert.strictEqual(login2.status, 400);
+  assert.match(login2.data.error, /停用/);
+
+  // 恢复后可登录
+  await call(`/api/users/${created.data.user.id}`, {
+    method: 'PATCH', token: boss.token, body: { active: true }
+  });
+  const login3 = await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'waiter2', password: 'abc123456' }
+  });
+  assert.strictEqual(login3.status, 200);
+});
+
+test('重复的服务员账号被拒绝', async () => {
+  const boss = (await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'boss', password: '123456' }
+  })).data;
+  const dup = await call('/api/users', {
+    method: 'POST', token: boss.token,
+    body: { userid: 'waiter2', password: 'abc123456' }
+  });
+  assert.strictEqual(dup.status, 400);
+  assert.match(dup.data.error, /已存在/);
+});
+
+test('顾客无权访问账号管理接口', async () => {
+  const customer = (await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'customer', password: '123456' }
+  })).data;
+  assert.strictEqual((await call('/api/users', { token: customer.token })).status, 403);
+  assert.strictEqual((await call('/api/users', {
+    method: 'POST', token: customer.token, body: { userid: 'x1', password: 'abc123456' }
+  })).status, 403);
 });

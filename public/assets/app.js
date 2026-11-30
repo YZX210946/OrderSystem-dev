@@ -330,51 +330,29 @@ async function loadBossData() {
   renderBossOrders();
 }
 
-/** 用户与权限管理（对应用例：分配权限） */
+/** 服务员账号管理（对应用例：分配权限） */
 function renderUserTable() {
   const box = $('userTable');
   if (!state.users || !state.users.length) {
     box.className = 'empty';
-    box.textContent = '暂无账号';
+    box.textContent = '暂无服务员账号，可在上方新增';
     return;
   }
   box.className = '';
   box.innerHTML = `<table>
-    <thead><tr><th>账号</th><th>当前角色</th><th>分配角色</th><th>状态</th><th>操作</th></tr></thead>
+    <thead><tr><th>账号</th><th>身份</th><th>状态</th><th>操作</th></tr></thead>
     <tbody>
-    ${state.users.map((u) => {
-      const isBoss = u.role === 'boss';
-      return `<tr>
+    ${state.users.map((u) => `<tr>
         <td>${u.userid}</td>
-        <td>${roleName(u.role)}</td>
-        <td>
-          <select data-role-of="${u.id}" ${isBoss ? 'disabled' : ''}>
-            <option value="customer" ${u.role === 'customer' ? 'selected' : ''}>顾客</option>
-            <option value="waiter" ${u.role === 'waiter' ? 'selected' : ''}>服务员</option>
-            ${isBoss ? '<option value="boss" selected>餐厅老板</option>' : ''}
-          </select>
-        </td>
+        <td>服务员</td>
         <td><span class="status ${u.active ? 'done' : 'canceled'}">${u.active ? '启用' : '停用'}</span></td>
         <td>
-          <button class="ghost tiny" data-toggle="${u.id}" data-active="${u.active}" ${isBoss ? 'disabled' : ''}>
+          <button class="ghost tiny" data-toggle="${u.id}" data-active="${u.active}">
             ${u.active ? '停用' : '启用'}
           </button>
         </td>
-      </tr>`;
-    }).join('')}
+      </tr>`).join('')}
     </tbody></table>`;
-
-  box.querySelectorAll('[data-role-of]').forEach((sel) => {
-    sel.addEventListener('change', async () => {
-      try {
-        await api(`/api/users/${sel.dataset.roleOf}`, {
-          method: 'PATCH', body: JSON.stringify({ role: sel.value })
-        });
-        toast('角色已更新');
-        await loadBossData();
-      } catch (err) { toast(err.message); }
-    });
-  });
 
   box.querySelectorAll('[data-toggle]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -520,6 +498,22 @@ document.querySelectorAll('.role-btn').forEach((btn) => {
 });
 $('logout').addEventListener('click', logout);
 $('orderBtn').addEventListener('click', submitOrder);
+$('addWaiterBtn').addEventListener('click', async () => {
+  try {
+    await api('/api/users', {
+      method: 'POST',
+      body: JSON.stringify({
+        userid: $('newWaiterUserid').value.trim(),
+        password: $('newWaiterPassword').value
+      })
+    });
+    $('newWaiterUserid').value = '';
+    $('newWaiterPassword').value = '';
+    toast('服务员账号已创建');
+    await loadBossData();
+  } catch (err) { toast(err.message); }
+});
+
 $('addDishBtn').addEventListener('click', async () => {
   const menuId = state.menus[0] && state.menus[0].id;
   try {

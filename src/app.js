@@ -135,13 +135,25 @@ app.post('/api/orders/:id/checkout', requireAuth, (req, res) => {
   return res.json(result);
 });
 
-// ---------------- 用户与权限（老板） ----------------
+// ---------------- 服务员账号管理（老板） ----------------
+// 老板只能管理服务员账号：新增、停用、启用
 app.get('/api/users', requireAuth, requireRole('boss'), (req, res) => {
-  res.json({ users: userService.listUsers() });
+  res.json({ users: userService.listWaiters() });
+});
+
+app.post('/api/users', requireAuth, requireRole('boss'), (req, res) => {
+  const { userid, password } = req.body || {};
+  const result = userService.createWaiter({ userid, password });
+  if (result.error) return res.status(400).json({ error: result.error });
+  return res.status(201).json(result);
 });
 
 app.patch('/api/users/:id', requireAuth, requireRole('boss'), (req, res) => {
-  const result = userService.updateUser(Number(req.params.id), req.body || {}, req.user);
+  const { active } = req.body || {};
+  if (active === undefined) {
+    return res.status(400).json({ error: '只支持修改启用状态' });
+  }
+  const result = userService.setWaiterActive(Number(req.params.id), active);
   if (result.error) return res.status(400).json({ error: result.error });
   return res.json(result);
 });

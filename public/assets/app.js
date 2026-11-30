@@ -350,9 +350,23 @@ function renderUserTable() {
           <button class="ghost tiny" data-toggle="${u.id}" data-active="${u.active}">
             ${u.active ? '停用' : '启用'}
           </button>
+          <button class="ghost tiny danger" data-del="${u.id}" data-name="${u.userid}">删除</button>
         </td>
       </tr>`).join('')}
     </tbody></table>`;
+
+  box.querySelectorAll('[data-del]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!confirm(`确定删除服务员账号「${btn.dataset.name}」？\n删除后该账号无法登录，历史订单仍保留。`)) {
+        return;
+      }
+      try {
+        await api(`/api/users/${btn.dataset.del}`, { method: 'DELETE' });
+        toast('账号已删除');
+        await loadBossData();
+      } catch (err) { toast(err.message); }
+    });
+  });
 
   box.querySelectorAll('[data-toggle]').forEach((btn) => {
     btn.addEventListener('click', async () => {

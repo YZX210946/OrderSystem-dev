@@ -83,6 +83,7 @@ npm run demo                      # 生成几条不同状态的演示订单
 | GET | `/api/users` | 服务员账号列表（老板） |
 | POST | `/api/users` | 新增服务员账号（老板） |
 | PATCH | `/api/users/:id` | 停用 / 启用服务员账号（老板） |
+| DELETE | `/api/users/:id` | 删除服务员账号（老板） |
 
 ## 六、开发记录
 

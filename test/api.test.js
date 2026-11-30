@@ -277,6 +277,49 @@ test('重复的服务员账号被拒绝', async () => {
   assert.match(dup.data.error, /已存在/);
 });
 
+test('老板可以删除服务员账号，删除后无法登录', async () => {
+  const boss = (await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'boss', password: '123456' }
+  })).data;
+
+  const created = await call('/api/users', {
+    method: 'POST', token: boss.token,
+    body: { userid: 'waiter_delete', password: 'abc123456' }
+  });
+  assert.strictEqual(created.status, 201);
+
+  const del = await call(`/api/users/${created.data.user.id}`, {
+    method: 'DELETE', token: boss.token
+  });
+  assert.strictEqual(del.status, 200);
+  assert.strictEqual(del.data.ok, true);
+
+  // 列表里不再出现
+  const list = await call('/api/users', { token: boss.token });
+  assert.ok(!list.data.users.some((u) => u.userid === 'waiter_delete'));
+
+  // 无法再登录
+  const login = await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'waiter_delete', password: 'abc123456' }
+  });
+  assert.strictEqual(login.status, 400);
+  assert.match(login.data.error, /账号不存在/);
+});
+
+test('老板不能删除顾客账号', async () => {
+  const boss = (await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'boss', password: '123456' }
+  })).data;
+  const customer = (await call('/api/auth/login', {
+    method: 'POST', body: { userid: 'customer', password: '123456' }
+  })).data;
+  const del = await call(`/api/users/${customer.user.id}`, {
+    method: 'DELETE', token: boss.token
+  });
+  assert.strictEqual(del.status, 400);
+  assert.match(del.data.error, /只能删除服务员/);
+});
+
 test('顾客无权访问账号管理接口', async () => {
   const customer = (await call('/api/auth/login', {
     method: 'POST', body: { userid: 'customer', password: '123456' }

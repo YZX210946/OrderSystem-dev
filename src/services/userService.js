@@ -9,7 +9,7 @@
  *
  * @author 学号 2024214387
  */
-const { all, get, run } = require('../db');
+const { all, get, run, transaction } = require('../db');
 const { ROLE } = require('../domain/constants');
 
 const SAFE_FIELDS = 'id, userid, name, role, phone, level, active';
@@ -55,4 +55,21 @@ function setWaiterActive(id, active) {
   return { user: get(`SELECT ${SAFE_FIELDS} FROM user WHERE id = ?`, id) };
 }
 
-module.exports = { listWaiters, createWaiter, setWaiterActive };
+/**
+ * 删除服务员账号
+ * 历史订单的 waiter_id 置空以保留订单记录，再删除账号本身。
+ */
+function deleteWaiter(id) {
+  const user = get('SELECT * FROM user WHERE id = ?', id);
+  if (!user) return { error: '账号不存在' };
+  if (user.role !== ROLE.WAITER) {
+    return { error: '只能删除服务员账号' };
+  }
+  transaction(() => {
+    run('UPDATE orders SET waiter_id = NULL WHERE waiter_id = ?', id);
+    run('DELETE FROM user WHERE id = ?', id);
+  });
+  return { ok: true, userid: user.userid };
+}
+
+module.exports = { listWaiters, createWaiter, setWaiterActive, deleteWaiter };

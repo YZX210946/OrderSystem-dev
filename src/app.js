@@ -158,6 +158,12 @@ app.patch('/api/users/:id', requireAuth, requireRole('boss'), (req, res) => {
   return res.json(result);
 });
 
+app.delete('/api/users/:id', requireAuth, requireRole('boss'), (req, res) => {
+  const result = userService.deleteWaiter(Number(req.params.id));
+  if (result.error) return res.status(400).json({ error: result.error });
+  return res.json(result);
+});
+
 // ---------------- 兜底 ----------------
 app.use('/api', (req, res) => res.status(404).json({ error: '接口不存在' }));
 

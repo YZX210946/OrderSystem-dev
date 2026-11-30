@@ -90,6 +90,8 @@ button.ghost {
   cursor: pointer;
 }
 button.tiny { padding: 4px 8px; font-size: 12px; }
+button.ghost.danger { color: var(--brand); border-color: #f0cfcb; }
+button.ghost.danger:hover { background: #fdf3f1; }
 
 input, select {
   border: 1px solid var(--border);

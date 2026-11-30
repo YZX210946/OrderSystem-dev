@@ -405,6 +405,15 @@ function statusClass(status) {
 
 // ---------------- 事件绑定 ----------------
 $('loginBtn').addEventListener('click', login);
+
+// 身份快捷登录：点击角色卡片直接用对应演示账号登录
+document.querySelectorAll('.role-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    $('userid').value = btn.dataset.role;
+    $('password').value = '123456';
+    login();
+  });
+});
 $('logout').addEventListener('click', logout);
 $('orderBtn').addEventListener('click', submitOrder);
 $('addDishBtn').addEventListener('click', async () => {

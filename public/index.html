@@ -19,7 +19,25 @@
   <!-- 登录 -->
   <section id="login" class="login-wrap">
     <h1>餐厅点餐管理系统</h1>
-    <p class="hint">实验演示账号：customer / waiter / boss，密码均为 123456</p>
+    <p class="hint">请选择身份进入系统</p>
+
+    <div class="role-btns">
+      <button class="role-btn" data-role="customer">
+        <span class="role-name">食客</span>
+        <span class="role-account">customer</span>
+      </button>
+      <button class="role-btn" data-role="waiter">
+        <span class="role-name">服务员</span>
+        <span class="role-account">waiter</span>
+      </button>
+      <button class="role-btn" data-role="boss">
+        <span class="role-name">餐厅老板</span>
+        <span class="role-account">boss</span>
+      </button>
+    </div>
+
+    <div class="divider"><span>或手动登录</span></div>
+
     <div class="field">
       <label for="userid">账号</label>
       <input id="userid" value="customer" autocomplete="username" />
@@ -29,6 +47,7 @@
       <input id="password" type="password" value="123456" autocomplete="current-password" />
     </div>
     <button class="primary" id="loginBtn">登录</button>
+    <p class="hint" style="margin-top:12px">演示密码均为 123456</p>
   </section>
 
   <main id="app" class="hidden">

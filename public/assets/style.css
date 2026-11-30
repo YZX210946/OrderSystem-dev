@@ -151,3 +151,36 @@ th { color: var(--muted); font-weight: 500; font-size: 13px; }
 .login-wrap p.hint { color: var(--muted); font-size: 12px; margin: 0 0 18px; }
 .login-wrap .field { margin-bottom: 12px; }
 .login-wrap button { width: 100%; margin-top: 6px; }
+
+/* 身份选择 */
+.role-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 6px; }
+.role-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.role-btn:hover { border-color: var(--brand); box-shadow: 0 2px 8px rgba(178, 58, 46, 0.12); }
+.role-btn .role-icon { font-size: 22px; line-height: 1; }
+.role-btn .role-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.role-btn .role-account { font-size: 11px; color: var(--muted); }
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}

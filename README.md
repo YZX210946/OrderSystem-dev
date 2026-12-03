@@ -93,7 +93,7 @@ npm run demo                      # 生成几条不同状态的演示订单
 
 ### 已上线的公网地址
 
-**<https://continued-effectively-reply-ecommerce.trycloudflare.com>**
+**<https://licensed-bandwidth-background-represents.trycloudflare.com>**
 
 通过 Cloudflare Tunnel 把本机服务映射到公网，用于验收演示。
 该地址随隧道进程存续，进程停止后失效（实验文档允许使用此类临时隧道，需在报告中注明）。

@@ -93,21 +93,21 @@ npm run demo                      # 生成几条不同状态的演示订单
 
 ### 已上线的公网地址
 
-**<https://licensed-bandwidth-background-represents.trycloudflare.com>**
+**<https://order-system-hqoc.onrender.com>**
 
-通过 Cloudflare Tunnel 把本机服务映射到公网，用于验收演示。
-该地址随隧道进程存续，进程停止后失效（实验文档允许使用此类临时隧道，需在报告中注明）。
-演示账号见第四节，也可用 `?demo=customer`、`?demo=waiter`、`?demo=boss` 直接切角色。
+已部署在 Render（新加坡节点、免费实例、Node 24），**不需要本机开机或开隧道**，任何人点开即可访问。
+演示账号见第四节，也可用 `?demo=customer`、`?demo=waiter`、`?demo=boss` 直接切换角色。
 
-### 长期部署（可选）
+> 免费实例闲置 15 分钟后会休眠，首次访问需要约 30~60 秒唤醒，属正常现象。
+> SQLite 数据文件在容器内，实例重启后会重置为初始演示数据。
 
-仓库包含 `render.yaml`，可直接在 [Render](https://render.com) 上一键部署：
+### 部署方式
 
-1. 注册 Render 并绑定 GitHub 账号
-2. **New → Blueprint**，选择仓库 `OrderSystem-dev`
-3. Render 读取 `render.yaml` 自动创建 Web Service（Node 24，免费实例）
-4. 部署完成后得到形如 `https://order-system-xxxx.onrender.com` 的公网地址
-5. 首次访问时数据库为空，服务会自动写入演示数据（3 个账号、8 个菜品、8 张餐桌）
+仓库根目录的 `render.yaml` 记录了部署配置（Node 24、`npm ci --omit=dev`、`npm start`、健康检查 `/`），
+重新部署时可以：
 
-> 免费实例闲置一段时间会休眠，首次访问需要等待十几秒唤醒，属正常现象。
-> SQLite 数据文件位于容器内，实例重启后会重置为初始演示数据。
+1. 在 [Render](https://render.com) 连接仓库 `OrderSystem-dev`
+2. **New → Blueprint** 读取 `render.yaml`
+3. 点击 Apply 后自动构建与发布
+
+首次部署时数据库为空，服务会自动写入演示数据（3 个账号、8 个菜品、8 张餐桌）。
